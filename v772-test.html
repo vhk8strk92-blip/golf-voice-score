@@ -108,4 +108,59 @@ form.submit();
 
 
 document.getElementById('scorecard').after(transferButton);
+function sendCompleteRound() {
+  if (!round) return alert('No round available');
+
+  const players = round.groups.flatMap(g =>
+    g.players.map((name, i) => ({
+      name,
+      scores: g.scores[i].slice(0, 18)
+    }))
+  ).filter(p =>
+    p.scores.length === 18 &&
+    p.scores.every(n =>
+      Number.isInteger(n) && n >= 1 && n <= 30
+    )
+  );
+
+  if (!players.length) {
+    return alert('No completed 18 holes');
+  }
+
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = 'https://script.google.com/macros/s/AKfycbzfHgx0PnbR_EcLcmQdxuvb_r-GXzCYmnax4Cq867-8eTzznwDgWMC93-TEz37DeJOmg/exec';
+
+  const input = document.createElement('input');
+  input.type = 'hidden';
+  input.name = 'payload';
+
+  input.value = JSON.stringify({
+    players,
+    roundId: round.id,
+    roundDate: round.date
+  });
+
+  form.appendChild(input);
+  document.body.appendChild(form);
+  form.submit();
+}
+
+const completeTransferButton = document.createElement('button');
+
+completeTransferButton.textContent = 'Transfer holes 1–18';
+completeTransferButton.onclick = sendCompleteRound;
+
+transferButton.after(completeTransferButton);
+
+$('saveRound').onclick = function() {
+  const alreadyComplete = round && round.complete;
+  saveRound();
+
+  if (!alreadyComplete && round && round.complete &&
+      read(ARCHIVE, []).some(r => r.id === round.id && r.complete)) {
+    sendCompleteRound();
+  }
+};
+
 </script></body></html>
