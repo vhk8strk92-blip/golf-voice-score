@@ -1,0 +1,450 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Fairways &amp; Greens · v8.0.3 TEST</title><style>
+:root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#16332b;background:#f5f8f5}*{box-sizing:border-box}body{margin:0 auto;padding:16px;max-width:1000px}h1{font-size:1.55rem}h2{font-size:1.2rem;margin-top:0}button,input,select{font:inherit}button{border:0;border-radius:10px;background:#176c50;color:white;padding:11px 14px;cursor:pointer;margin:3px}button.secondary{background:#dce9e2;color:#16332b}button:disabled{opacity:.45}input,select{padding:9px;border:1px solid #a6bcb1;border-radius:9px;max-width:100%}.panel{background:white;border:1px solid #dce8df;border-radius:15px;padding:15px;margin:12px 0}.muted{color:#526c60}.hidden{display:none}.names,.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.names label{background:#eef5f0;padding:9px;border-radius:9px}.big{font-size:1.3rem;font-weight:700}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #e0e8e2;padding:8px;text-align:center;white-space:nowrap}th:first-child,td:first-child{position:sticky;left:0;background:white}tr.current{background:#e8f6e9}.score{background:white;color:#176c50;padding:5px 8px;border:1px solid #d5e3d9;border-radius:7px;min-width:32px}.group{border:1px solid #dce8df;border-radius:10px;padding:10px;margin:8px 0}small{color:#526c60}#status{min-height:1.5em}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e3ad47}
+.manual-entry{background:#eef5f0;border:1px solid #b9d1c3;border-radius:12px;padding:14px;margin-top:14px}.manual-entry h3{margin:0 0 8px}.manual-entry label{display:block;margin-bottom:6px}.manual-entry input{width:110px;font-size:1.5rem;background:white}#manualFeedback:empty{display:none}#mic[data-state="idle"]{background:#69756e;color:white}#mic[data-state="waiting"]{background:#e5b643;color:#182c22}#mic[data-state="live"]{background:#168340;color:white}
+:root{color:#15382a;background:#f0f5ef;--green:#195e41;--light:#e9f1e8;--gold:#dfb75d;--ink:#15382a}body{max-width:760px;padding: max(12px,env(safe-area-inset-top)) 13px max(25px,env(safe-area-inset-bottom));line-height:1.4}button{min-height:44px;font-weight:650;background:var(--green);margin:0}input,select{font-size:16px;min-height:44px}button.secondary{background:#e6eee7;color:var(--ink)}.panel{padding:16px;border-radius:18px;margin:10px 0;border-color:#d8e5d8;box-shadow:0 2px 9px #12412608}h2,h3{letter-spacing:-.025em}h2{font-size:1.23rem;margin:0 0 12px}h3{font-size:1.06rem}.brand{text-align:center;padding:14px 0 8px}.brand h1{margin:8px 0 2px;font-family:Georgia,serif;font-size:1.95rem;letter-spacing:-.04em;line-height:1.1;color:#154a34}.brand p{margin:4px 0}.version{font-size:11px;letter-spacing:.10em;color:#5b7565;text-transform:uppercase}.logo{margin:auto;position:relative;width:77px;height:77px;border-radius:50%;overflow:hidden;background:linear-gradient(#154b35 0 62%,#86b279 62%);border:3px solid #fff;box-shadow:0 0 0 1px #bed1bd}.logo:before{content:'';position:absolute;width:85px;height:35px;border-radius:60%;left:-7px;bottom:8px;transform:rotate(-9deg);background:#accea0}.logo .pole{position:absolute;height:44px;width:2px;background:#fff;left:39px;top:13px;z-index:2}.logo .pole:before{content:'';position:absolute;left:2px;top:0;border-left:25px solid #f2cf77;border-top:8px solid transparent;border-bottom:8px solid transparent}.logo .ball{width:7px;height:7px;border-radius:100%;background:#fff;position:absolute;bottom:16px;left:28px;z-index:3}.course-select{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.course-select select{flex:1;min-width:160px}.course-select button{white-space:nowrap}.course-row{display:grid;grid-template-columns:36px repeat(3,minmax(0,1fr));gap:5px;align-items:center;margin:5px 0}.course-row input{width:100%;padding:6px;text-align:center}.course-row strong{text-align:center}.course-editor{border:1px solid #d8e5d8;border-radius:12px;padding:12px;margin-top:12px}.course-editor h3{margin-top:0}.course-scroll{max-height:360px;overflow:auto;padding-right:4px}.setup-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.setup-title h2{margin:0}.text-button{background:transparent!important;color:#1a6042!important;text-decoration:underline;padding:5px;min-height:40px;font-size:.9rem}.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.names label{display:flex;align-items:center;gap:9px;min-height:46px;padding:10px;font-weight:600;overflow-wrap:anywhere;border:1px solid transparent}.names label:has(input:checked){background:#d7e9d8;border-color:#8ab998}.names input[type=checkbox]{accent-color:#196343;min-height:auto;width:20px;height:20px;flex:none}.player-edit{display:flex;align-items:center;gap:5px;min-width:0}.player-edit input{width:100%;min-width:0}.player-edit button{padding:8px;background:#f6e7e3;color:#9b3429;flex:none}.add-row{display:flex;gap:7px;margin-top:12px}.add-row input{flex:1;min-width:0}.full{width:100%}.hcp-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}.hcp-list label{display:flex;gap:6px;align-items:center;justify-content:space-between;background:var(--light);border-radius:9px;padding:7px;min-width:0;overflow-wrap:anywhere;font-size:14px}.hcp-list input{width:60px;padding:5px;text-align:center;flex:none}.hcp-title{margin:12px 0 6px}.hole-header{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;gap:8px}.hole-header h2{font-size:1.6rem;margin:0}.hole-meta{font-weight:700;text-align:right}.hole-meta small{display:block;font-weight:500}.voice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:7px}.voice-slot{display:flex;flex-direction:column;align-items:stretch;min-width:0}.voice-slot button{padding:9px 5px;overflow-wrap:anywhere;min-height:50px;font-size:.95rem;line-height:1.2;display:flex;gap:4px;align-items:center;justify-content:center}.voice-slot button.listening{background:#b37a20;color:white;outline:2px solid #f5ce72;outline-offset:1px}.voice-slot button.done{background:#d5ead7;color:#1a583c}.voice-slot .voice-score{text-align:center;font-size:.9rem;margin:5px 0 0;color:#536b5d}.voice-slot .voice-score strong{font-size:1.3rem;color:#1a583c}.status-line{font-size:.9rem;margin:8px 0;min-height:1.3em}.status-line:empty{display:none}.muted{color:#536b5d}#last{font-size:13px;margin:4px 0}#savedLast{font-size:14px;margin:10px 0 0}#savedLast:empty{display:none}.manual-entry{margin:8px 0 0;background:#f3f7f1;padding:12px;border-color:#d2e2d1}.manual-entry h3{margin:0 0 10px}.manual-head{display:flex;align-items:center;gap:8px;justify-content:space-between}.manual-head select{max-width:50%}.score-step{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0}.score-step input{font-size:2rem;text-align:center;font-weight:750;width:87px;padding:5px;min-height:62px}.score-step button{min-width:52px;font-size:1.6rem;padding:4px}.quick-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.quick-grid button{min-height:58px;padding:5px 2px;line-height:1.15;background:#fff;color:var(--green);border:1px solid #b9d1bd;font-size:12px}.quick-grid button strong{display:block;font-size:1.35rem;margin-top:3px}.quick-grid button.selected{background:#216746;color:white}.quick-grid .putt{background:#e9e0c9;color:#51431c;border-color:#e2c98b}.navigation{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.manual-save{margin-top:9px;display:grid;grid-template-columns:1fr 1fr;gap:7px}.competition{touch-action:pan-y;overflow:hidden}.competition-title{display:flex;align-items:center;justify-content:space-between;gap:6px}.competition-title h2{margin:0}.competition-title span{font-size:.85rem;color:#60776a}.winner{padding:13px;text-align:center;border-radius:12px;background:#e3efe0;margin:12px 0}.winner .label{font-size:11px;color:#496957;letter-spacing:.07em;font-weight:700;text-transform:uppercase}.winner strong{display:block;font-size:1.45rem;color:#1b6d44;overflow-wrap:anywhere}.winner p{margin:3px 0;color:#536b5d;font-size:14px}.leaderboard td:first-child,.leaderboard th:first-child{position:static;text-align:left}.leaderboard td:nth-child(2),.leaderboard th:nth-child(2){text-align:left;white-space:normal;overflow-wrap:anywhere}.leaderboard th{font-size:12px;text-transform:uppercase;color:#536b5d}.results-nav{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:10px}.results-nav button{min-width:44px;font-size:1.15rem}.results-nav span{font-size:13px;color:#536b5d}.nine{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.nine div{background:#f2f6f0;border-radius:8px;padding:9px;min-width:0;font-size:13px;overflow-wrap:anywhere}.nine b{display:block;color:#3a6b4c}.section-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.section-actions button{font-size:.9rem}.danger{background:#f5e4df!important;color:#953b2d!important}.subtle{font-size:13px;color:#5b7464;line-height:1.4}.archive{margin-top:18px}.archive h2{margin:0}.archive summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:700;font-size:1.1rem}.archive summary:after{content:'▾'}.archive[open] summary:after{content:'▴'}.archive #archive{margin:12px 0}.table-wrap{margin-top:8px}.table-wrap table{font-variant-numeric:tabular-nums}.score{min-height:38px}.scorecard-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.scorecard-top h2{margin:0}.scorecard-top button{font-size:.85rem}#transferPanel textarea{font:inherit;min-width:0}#editor{position:fixed;z-index:20;left:50%;top:40%;transform:translate(-50%,-50%);width:calc(100% - 28px);max-width:420px;box-shadow:0 0 0 100vmax #162c2466}#editor.hidden{display:none}#editor input{width:100%;margin-bottom:10px}.hidden{display:none!important}@media(min-width:500px){.names{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:360px){.panel{padding:12px}.voice-grid{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}.quick-grid{gap:3px}.quick-grid button{font-size:11px}.brand h1{font-size:1.7rem}.section-actions button{padding:8px 4px}}
+#dailyLeaderboard .table-wrap{margin-top:6px}
+#dailyLeaderboard table{font-size:14px}
+#dailyLeaderboard th,#dailyLeaderboard td{padding:9px 4px}
+#dailyLeaderboard th:nth-child(2),#dailyLeaderboard td:nth-child(2){min-width:64px}
+#dailyLeaderboard td:last-child{font-weight:750;color:var(--green)}
+#dailyLeaderboard tr.dailyWinner td{background:#e3efe0}
+#dailyLeaderboard h2{margin-bottom:4px}
+</style></head><body>
+<header class="brand"><div class="logo" aria-label="Golf flag logo" role="img"><i class="pole"></i><i class="ball"></i></div><h1>Fairways &amp; Greens</h1><p id="courseHeading">Surin Army Golf Course</p><div class="version">Golf Voice Score · v8.0.3 TEST</div></header>
+<section id="setup" class="panel"><div class="course-select"><select id="courseSelect" aria-label="Golf course"></select><button id="addCourse" class="secondary">＋ Add a golf course</button></div><button id="editCourse" class="text-button">Edit par, index &amp; yards</button><div id="courseEditor" class="course-editor hidden"><h3 id="courseEditorTitle">Course details</h3><label for="courseName" class="subtle">Course name</label><input id="courseName" type="text" maxlength="70" style="width:100%"><p class="subtle">Enter the official values from your scorecard. Leave unknown values blank.</p><div class="course-row"><strong>Hole</strong><strong>Par</strong><strong>Index</strong><strong>Yards</strong></div><div id="courseRows" class="course-scroll"></div><div class="navigation"><button id="saveCourse">Save course</button><button id="cancelCourse" class="secondary">Cancel</button></div></div><hr style="border:0;border-top:1px solid #d8e5d8;margin:16px 0"><div class="setup-title"><h2>Who is playing today?</h2><button id="editNames" class="text-button">Edit / remove</button></div><p class="subtle">Select yourself and your playing partners.</p><div id="known" class="names"></div><form id="addNameForm" class="add-row"><input id="newName" type="text" placeholder="New player name" aria-label="New player name" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button id="addPlayer" type="submit" class="secondary">Add</button></form><p id="nameFeedback" class="subtle" role="status" style="margin:4px 0"></p><button id="restoreNames" type="button" class="text-button">Restore player list</button><p id="chosen" class="muted" style="margin:10px 0"></p><details id="hcpDetails"><summary>Playing handicaps (HCP)</summary><div id="setupHcp" class="hcp-list hcp-title"></div><p class="subtle">Needed for Stableford. Leave blank if unknown.</p></details><button id="start" class="full" style="margin-top:12px">Start round</button></section>
+<section id="game" class="hidden"><div class="panel" id="scoringPanel"><div class="hole-header"><h2 id="prompt">Hole 1 of 18</h2><div id="holeMeta" class="hole-meta"></div></div><div id="voicePlayers" class="voice-grid"></div><p id="savedLast" aria-live="polite" style="font-weight:700;color:#176c50"></p><p id="last" class="muted" aria-live="polite"></p><p id="status" class="status-line muted" aria-live="polite"></p><div class="flex" style="margin:6px 0"><button id="pauseStop" class="secondary hidden">■ Stop microphone</button><button id="undo" class="secondary">Undo last entry</button><button id="openDailyLeaderboard" class="secondary" type="button">Leaderboard</button></div>
+<form id="manualForm" class="manual-entry" novalidate><div class="manual-head"><h3>Manual scoring</h3><select id="manualPlayer" aria-label="Player"></select></div><p id="manualPrompt" class="muted" style="margin:0" aria-live="polite"></p><div class="score-step"><button type="button" id="minus" class="secondary" aria-label="Decrease strokes">−</button><input id="manual" aria-label="Strokes" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" enterkeyhint="next" placeholder="—"><button type="button" id="plus" class="secondary" aria-label="Increase strokes">+</button></div><div id="quickScores" class="quick-grid"></div><p id="manualFeedback" class="subtle" aria-live="polite" style="margin:6px 0"></p><div class="manual-save"><button id="enter" type="submit">Save &amp; next</button><button id="resetPutts" class="secondary" type="button">Reset putts</button></div><div class="navigation"><button id="prev" type="button" class="secondary">‹ PREV</button><button id="next" type="button">NEXT ›</button></div></form></div>
+<section id="competition" class="panel competition"><div class="competition-title"><h2>🏆 Live competition</h2><span id="compHole"></span></div><div id="compBody"></div><div class="results-nav"><button id="compPrev" class="secondary" aria-label="Previous result">‹</button><span>Swipe between holes</span><button id="compNext" class="secondary" aria-label="Next result">›</button></div><button id="roundHcpBtn" class="text-button">Edit round HCP</button><div id="roundHcpPanel" class="hidden"><div id="roundHcp" class="hcp-list"></div><button id="roundHcpDone" class="secondary" style="margin-top:8px">Done</button></div><button id="roundCourseBtn" class="text-button">Edit round course data</button><div id="roundCoursePanel" class="course-editor hidden"><p class="subtle">Official par, index and yards for this round.</p><div class="course-row"><strong>Hole</strong><strong>Par</strong><strong>Index</strong><strong>Yards</strong></div><div id="roundCourseRows" class="course-scroll"></div><div class="navigation"><button id="saveRoundCourse">Save</button><button id="cancelRoundCourse" class="secondary">Cancel</button></div></div></section>
+<div class="panel"><div class="scorecard-top"><h2 id="scoreTitle">Scorecard</h2></div><div id="groupButtons" class="flex" style="margin:8px 0"></div><button id="otherPlayers" class="secondary full hidden">Enter other players</button><div id="otherPicker" class="manual-entry hidden"><h3>Other players</h3><div id="otherNames" class="names"></div><div class="add-row"><input id="otherNewName" type="text" maxlength="40" placeholder="New player name"><button id="otherAddName" type="button" class="secondary">Add</button></div><div class="navigation"><button id="confirmOthers" type="button">Start manual scoring</button><button id="cancelOthers" type="button" class="secondary">Cancel</button></div></div><div id="scorecard" class="table-wrap"></div><p class="subtle">Tap a score to correct it.</p><div class="section-actions"><button id="transfer9">Transfer holes 1–9</button><button id="transfer18">Transfer holes 1–18</button><button id="manualTransfer9" class="secondary">Manual transfer 1–9</button><button id="manualTransfer18" class="secondary">Manual transfer 1–18</button></div><div id="transferPanel" class="manual-entry hidden"><h3 id="transferTitle">Transfer scores</h3><p id="transferInfo"></p><textarea id="transferPayload" readonly rows="4" style="width:100%;font-size:16px" aria-label="Score data to copy"></textarea><div class="flex"><button id="copyTransfer" type="button">Copy scores</button><a id="openTransfer" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbzfHgx0PnbR_EcLcmQdxuvb_r-GXzCYmnax4Cq867-8eTzznwDgVwMC93-TEz37DeJOmg/exec?page=transfer">Open Transfer page</a><button id="closeTransfer" class="secondary">Close</button></div><p id="copyStatus" aria-live="polite"></p><small>Paste the copied scores into the Transfer page if it is empty. Check the scorecard in Google Sheets after sending. This app keeps your local results.</small></div></div><section id="dailyLeaderboard" class="panel"><div class="scorecard-top"><h2>Today's Leaderboard</h2><button id="backToScoring" class="secondary" type="button">‹ Back to scoring</button></div><p id="dailyDetails" class="subtle" style="margin:0 0 8px"></p><div class="table-wrap"><table class="leaderboard"><thead><tr><th scope="col">Pos.</th><th scope="col">Player</th><th scope="col">Out</th><th scope="col">In</th><th scope="col">Strokes</th><th scope="col">Pts</th></tr></thead><tbody id="dailyRows"></tbody></table></div><p id="dailyNote" class="subtle" style="margin:8px 0 0"></p></section><div class="panel section-actions"><button id="saveRound">Save complete round</button><button id="exportRound" class="secondary">Export CSV</button><button id="newRound" class="secondary full" style="grid-column:1/-1">New round</button></div></section>
+<section id="editor" class="panel hidden"><h2 id="editTitle">Edit score</h2><input id="editValue" type="number" min="1" max="30" placeholder="Strokes"><div class="navigation"><button id="saveEdit">Save</button><button id="cancelEdit" class="secondary">Cancel</button></div></section>
+<details class="panel archive"><summary>Saved scorecards</summary><div id="archive"></div><button id="exportAll" class="secondary">Export all rounds CSV</button></details>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=v=>JSON.parse(JSON.stringify(v));
+const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{alert('Storage failed. Export your results as CSV.');return false}};
+const KEY='golf-voice-score-v790-test-current',ARCHIVE='golf-voice-score-v790-test-archive',NAMES='golf-voice-score-v790-test-names',COURSES='golf-voice-score-v790-test-courses',COURSE_KEY='golf-voice-score-v790-test-course';
+const initialNames=['Anders','Rod','Liam','John','Clive','Howard','Colin','Gary','Bob','Danny'];
+const newHoles=()=>Array.from({length:18},()=>({par:null,index:null,yards:null}));
+// Surin Army Golf Course, from the supplied scorecard (18 Dec).
+// The course uses the same nine physical holes twice, with odd and even stroke indexes.
+// Blue / M tee distances are used in the app, exactly as printed for each hole.
+const SURIN_PARS=[4,4,3,5,4,3,4,5,4];
+const SURIN_YARDS=[318,330,158,517,357,195,374,443,351];
+const SURIN_INDEX=[5,3,15,7,13,9,1,17,11,6,4,18,8,14,10,2,16,12];
+const surinHoles=()=>SURIN_INDEX.map((index,i)=>({
+  par:SURIN_PARS[i%9],index,yards:SURIN_YARDS[i%9]
+}));
+const newSurin=()=>({id:'surin',name:'Surin Army Golf Course',holes:surinHoles()});
+const LEGACY_NAMES='golf-voice-score-v762-test-names';
+const ROSTER_REPAIRED='golf-voice-score-v793-roster-repaired';
+function cleanNames(values) {
+  if (!Array.isArray(values)) return [];
+  const seen = new Set();
+  return values.filter(v => typeof v === 'string').map(v => v.trim().replace(/\s+/g,' '))
+    .filter(v => {
+      const key = v.toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+}
+const previousNames=cleanNames(read(LEGACY_NAMES,[]));
+const storedNames=read(NAMES,null);
+let names=cleanNames(storedNames===null ? previousNames : storedNames);
+// Recover an empty or one-name list once, including the standard roster when the old
+// local storage is empty. Subsequent deliberate removals are respected.
+if (!read(ROSTER_REPAIRED,false)) {
+  if (names.length<=1) names=cleanNames([...names,...previousNames,...initialNames]);
+  try {
+    localStorage.setItem(NAMES,JSON.stringify(names));
+    localStorage.setItem(ROSTER_REPAIRED,'true');
+  } catch {}
+}
+let courses=read(COURSES,[newSurin()]);
+if(!Array.isArray(courses)||!courses.some(c=>c.id==='surin'))courses=[newSurin()];
+let courseId=read(COURSE_KEY,'surin');
+if(!courses.some(c=>c.id===courseId))courseId='surin';
+let selected=[],setupHcps=new Map(),editingNames=false,courseEditing=null,round=read(KEY,null),archive=read(ARCHIVE,[]),active=0,viewHole=0,manualTurn=0,compHole=0,editing=null,micSession=null,otherSelected=[];
+function valid(r){return r&&typeof r.id==='string'&&Array.isArray(r.groups)&&r.groups.length>=1&&r.groups.length<=3&&r.groups.every(g=>Array.isArray(g.players)&&g.players.length&&Array.isArray(g.scores)&&g.scores.length===g.players.length&&g.scores.every(a=>Array.isArray(a)&&a.length===18&&a.every(v=>v===null||(Number.isInteger(v)&&v>=1&&v<=30))))}
+if(!valid(round))round=null;if(!Array.isArray(archive))archive=[];
+function ensureRound(r){if(!r.course)r.course=clone(newSurin());r.groups.forEach(g=>{if(!Array.isArray(g.putts))g.putts=g.players.map(()=>Array(18).fill(null));if(!Array.isArray(g.hcps))g.hcps=g.players.map(()=>null);if(!Array.isArray(g.history))g.history=[];advance(g)});return r}
+if(round)ensureRound(round);
+// One-time update for existing v7.9 test installations. Keep all names, handicaps,
+// scores, course selection and archives. Further edits to the course are allowed.
+const SURIN_CARD_VERSION='golf-voice-score-v794-surin-card';
+if(!read(SURIN_CARD_VERSION,false)){
+  courses=courses.map(c=>c.id==='surin'?{...c,holes:surinHoles()}:c);
+  if(round&&round.course.id==='surin') round.course.holes=surinHoles();
+  try {
+    localStorage.setItem(COURSES,JSON.stringify(courses));
+    if(round) localStorage.setItem(KEY,JSON.stringify(round));
+    localStorage.setItem(SURIN_CARD_VERSION,'true');
+  } catch {}
+}
+function group(){return round.groups[active]}
+function groupLabel(i){return i===0?'Playing partners':round.groups.length===2?'Other players':'Other players '+i}
+function setStatus(msg){$('status').textContent=msg}
+function persist(){write(KEY,round)}
+function syncArchive(){if(!round)return;const i=archive.findIndex(r=>r.id===round.id);if(i>=0){archive[i]=clone(round);write(ARCHIVE,archive)}renderArchive()}
+function saveNames(){
+  try { localStorage.setItem(NAMES,JSON.stringify(names)); return true; }
+  catch { return false; }
+}
+function normName(n){return n.trim().replace(/\s+/g,' ')}
+function currentCourse(){return courses.find(c=>c.id===courseId)||courses[0]}
+function updateHeading(){ $('courseHeading').textContent=round?round.course.name:currentCourse().name; }
+function renderCourses(){const sel=$('courseSelect');sel.replaceChildren();courses.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;sel.append(o)});sel.value=courseId;updateHeading()}
+function makeCourseRows(container,holes){container.replaceChildren();holes.forEach((h,i)=>{const row=document.createElement('div');row.className='course-row';const label=document.createElement('strong');label.textContent=i+1;row.append(label);for(const [key,min,max] of [['par',3,6],['index',1,18],['yards',1,999]]){const input=document.createElement('input');input.type='number';input.inputMode='numeric';input.min=min;input.max=max;input.step=1;input.value=h[key]??'';input.dataset.key=key;input.setAttribute('aria-label','Hole '+(i+1)+' '+key);row.append(input)}container.append(row)})}
+function readCourseRows(container){let ok=true;const holes=Array.from(container.children,row=>{const h={};row.querySelectorAll('input').forEach(input=>{const value=input.value.trim(),n=Number(value);if(input.validity.badInput||(value!==''&&(!Number.isInteger(n)||n<Number(input.min)||n>Number(input.max))))ok=false;h[input.dataset.key]=value===''?null:n});return h});const used=holes.map(h=>h.index).filter(n=>n!==null);if(new Set(used).size!==used.length){alert('Each stroke index must be unique (1–18).');return null}if(!ok){alert('Check par (3–6), index (1–18) and yards (1–999).');return null}return holes}
+function openCourse(isNew){courseEditing=isNew?null:currentCourse().id;const c=isNew?{name:'',holes:newHoles()}:currentCourse();$('courseEditorTitle').textContent=isNew?'Add a golf course':'Edit course details';$('courseName').value=c.name;makeCourseRows($('courseRows'),c.holes);$('courseEditor').classList.remove('hidden');$('courseName').focus()}
+function saveCourse(){const name=normName($('courseName').value);if(!name)return alert('Enter the course name.');if(courses.some(c=>c.id!==courseEditing&&c.name.toLowerCase()===name.toLowerCase()))return alert('A course with this name already exists.');const holes=readCourseRows($('courseRows'));if(!holes)return;const course={id:courseEditing||'course-'+Date.now(),name,holes};if(course.id==='surin'&&name!==currentCourse().name&&!confirm('This is the course connected to your Google Score card. Rename it?'))return;courses=courseEditing?courses.map(c=>c.id===courseEditing?course:c):[...courses,course];courseId=course.id;write(COURSES,courses);write(COURSE_KEY,courseId);$('courseEditor').classList.add('hidden');renderCourses()}
+function parseHcp(v){if(v.trim()==='')return null;const n=Number(v);return Number.isInteger(n)&&n>=0&&n<=54?n:undefined}
+function hcpInput(label,name,value,handler){const l=document.createElement('label'),text=document.createElement('span'),inp=document.createElement('input');text.textContent=name;inp.type='number';inp.min=0;inp.max=54;inp.step=1;inp.inputMode='numeric';inp.placeholder='—';inp.value=value??'';inp.setAttribute('aria-label',label+' '+name);inp.onchange=()=>{const n=parseHcp(inp.value);if(n===undefined||inp.validity.badInput){alert('Enter HCP 0–54, or leave blank.');inp.value=value??'';return}handler(n);value=n};l.append(text,inp);return l}
+function renderSetupHcp(){const el=$('setupHcp');el.replaceChildren();for(const n of selected)el.append(hcpInput('HCP',n,setupHcps.get(n),v=>setupHcps.set(n,v)))}
+function renderNames(){const box=$('known');box.replaceChildren();$('editNames').textContent=editingNames?'Done':'Edit / remove';for(const [i,n] of names.entries()){if(editingNames){const row=document.createElement('div');row.className='player-edit';const input=document.createElement('input');input.value=n;input.maxLength=40;input.setAttribute('aria-label','Edit '+n);input.onchange=()=>{const next=normName(input.value);if(!next||names.some((v,j)=>j!==i&&v.toLowerCase()===next.toLowerCase())){alert('Choose a unique, non-empty name.');input.value=n;return}names[i]=next;selected=selected.map(p=>p===n?next:p);if(setupHcps.has(n)){setupHcps.set(next,setupHcps.get(n));setupHcps.delete(n)}saveNames();renderNames()};const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Remove '+n);del.onclick=()=>{if(!confirm('Remove '+n+' from the player list? Saved rounds will not change.'))return;names=names.filter(v=>v!==n);selected=selected.filter(v=>v!==n);setupHcps.delete(n);saveNames();renderNames()};row.append(input,del);box.append(row)}else{const label=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=selected.includes(n);cb.onchange=()=>{if(cb.checked){if(selected.length>=20){cb.checked=false;return alert('Maximum 20 players')}selected.push(n)}else selected=selected.filter(x=>x!==n);renderNames()};label.append(cb,document.createTextNode(n));box.append(label)}}$('chosen').textContent=selected.length?selected.length+' selected: '+selected.join(', '):'Choose at least one player';$('start').disabled=!selected.length;renderSetupHcp()}
+function showNameFeedback(message) { $('nameFeedback').textContent=message; }
+function restoreNames(){
+  names=cleanNames([...names,...previousNames,...initialNames]);
+  const saved=saveNames();
+  editingNames=false;
+  renderNames();
+  showNameFeedback(saved ? 'Player list restored.' : 'Player list restored for this session.');
+}
+function addName(event){
+  if (event) event.preventDefault();
+  const input=$('newName');
+  const n=normName(input.value);
+  if (!n) {
+    showNameFeedback('Enter a player name.');
+    input.focus();
+    return;
+  }
+  const actual=names.find(x=>x.toLowerCase()===n.toLowerCase())||n;
+  const exists=names.includes(actual);
+  if (!exists) names.push(actual);
+  const saved=saveNames();
+  if (!selected.includes(actual)) {
+    if (selected.length>=20) {
+      input.value='';
+      renderNames();
+      showNameFeedback(actual+' is on the list. Maximum 20 players selected.');
+      return;
+    }
+    selected.push(actual);
+  }
+  editingNames=false;
+  input.value='';
+  renderNames();
+  showNameFeedback(actual+(exists?' selected.':' added and selected.')+(saved?'':' Available for this session only.'));
+  input.focus();
+}
+function makeGroup(players,manualOnly=false,hcps=[]){return {players:[...players],scores:players.map(()=>Array(18).fill(null)),putts:players.map(()=>Array(18).fill(null)),hcps:players.map((_,i)=>hcps[i]??null),hole:0,turn:0,finished:false,history:[],manualOnly}}
+function advance(g){if(g.manualOnly){for(let t=0;t<g.players.length;t++){const h=g.scores[t].indexOf(null);if(h>=0){g.hole=h;g.turn=t;g.finished=false;return}}}else for(let h=0;h<18;h++){const t=g.scores.findIndex(row=>row[h]===null);if(t>=0){g.hole=h;g.turn=t;g.finished=false;return}}g.hole=18;g.turn=0;g.finished=true}
+function jumpToProgress(){const g=group();viewHole=Math.min(g.hole,17);manualTurn=g.turn;compHole=viewHole}
+function start(){if(!selected.length)return;stopMic();if(round&&!confirm('Start a new round?'))return;round={id:Date.now()+'-'+Math.random().toString(36).slice(2),date:new Date().toISOString(),course:clone(currentCourse()),groups:[makeGroup(selected,false,selected.map(n=>setupHcps.get(n)))],complete:false};active=0;jumpToProgress();persist();showGame()}
+function showGame(){$('setup').classList.add('hidden');$('game').classList.remove('hidden');updateHeading();render()}
+function showOtherPicker(){if(!round||!round.groups[0].scores.every(a=>a.every(v=>v!==null)))return;stopMic();otherSelected=[];renderOtherNames();$('otherPicker').classList.remove('hidden')}
+function renderOtherNames(){const used=new Set(round.groups.flatMap(g=>g.players).map(n=>n.toLowerCase()));const box=$('otherNames');box.replaceChildren();for(const n of names){if(used.has(n.toLowerCase()))continue;const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=otherSelected.includes(n);c.onchange=()=>{if(c.checked)otherSelected.push(n);else otherSelected=otherSelected.filter(x=>x!==n)};l.append(c,document.createTextNode(n));box.append(l)}if(!box.children.length)box.textContent='No unused players. Add a name below.'}
+function addOtherName(){const input=$('otherNewName'),n=normName(input.value);if(!n)return;const actual=names.find(x=>x.toLowerCase()===n.toLowerCase())||n;if(round.groups.some(g=>g.players.some(x=>x.toLowerCase()===actual.toLowerCase())))return alert('This player is already in the round');if(!names.includes(actual)){names.push(actual);saveNames()}if(!otherSelected.includes(actual))otherSelected.push(actual);input.value='';renderOtherNames()}
+function confirmOthers(){if(!otherSelected.length)return alert('Select other players first');if(round.groups.reduce((n,g)=>n+g.players.length,0)+otherSelected.length>20)return alert('Maximum 20 players');round.complete=false;if(round.groups.length===1){round.groups.push(makeGroup(otherSelected,true));active=1}else{active=1;const g=group();for(const n of otherSelected){g.players.push(n);g.scores.push(Array(18).fill(null));g.putts.push(Array(18).fill(null));g.hcps.push(null)}advance(g)}$('otherPicker').classList.add('hidden');jumpToProgress();persist();syncArchive();render()}
+function recordAt(h,t,n,kind='score',announce=true){if(!round||round.complete)return false;const g=group();if(!g.players[t]||h<0||h>17)return false;const target=kind==='putts'?g.putts:g.scores;const max=30,min=kind==='putts'?0:1;if(n!==null&&(!Number.isInteger(n)||n<min||n>max))return false;if(target[t][h]===n)return true;g.history.push({h,t,old:target[t][h],kind});target[t][h]=n;if(kind==='score')advance(g);compHole=h;persist();syncArchive();render();if(announce)setStatus(g.players[t]+' · Hole '+(h+1)+' · '+(n===null?'Putts cleared':n+(kind==='putts'?' putts':' strokes')));return true}
+function undo(){stopMic();const g=group();if(!g.history.length)return setStatus('Nothing to undo');const e=g.history.pop();(e.kind==='putts'?g.putts:g.scores)[e.t][e.h]=e.old;advance(g);round.complete=false;viewHole=e.h;manualTurn=e.t;compHole=e.h;persist();syncArchive();render();setStatus('Undone: '+g.players[e.t]+', hole '+(e.h+1))}
+function setView(h,t=manualTurn){stopMic();viewHole=Math.max(0,Math.min(17,h));manualTurn=t;compHole=viewHole;render();setStatus('')}
+function nextTarget(){const g=group();if(g.manualOnly){advance(g);if(!g.finished){viewHole=g.hole;manualTurn=g.turn}}else{let t=g.scores.findIndex(a=>a[viewHole]===null);if(t!==-1)manualTurn=t;else if(viewHole<17){viewHole++;t=g.scores.findIndex(a=>a[viewHole]===null);manualTurn=t<0?0:t}}}
+function submitManual(e){e.preventDefault();if(!round||round.complete)return;const raw=$('manual').value.trim(),n=Number(raw);if(!/^\d{1,2}$/.test(raw)||n<1||n>30){$('manualFeedback').textContent='Enter 1–30 strokes.';return}stopMic();const h=viewHole,t=manualTurn;if(recordAt(h,t,n)){nextTarget();render();$('manualFeedback').textContent='Saved: '+group().players[t]+' · Hole '+(h+1)+' · '+n}}
+function quickRecord(n){stopMic();recordAt(viewHole,manualTurn,n)}
+function manualStep(d){if(!round||round.complete)return;const field=$('manual'),g=group(),h=round.course.holes[viewHole];const raw=field.value.trim();const start=raw!==''&&Number.isInteger(Number(raw))?Number(raw):g.scores[manualTurn][viewHole]??h.par??1;quickRecord(Math.max(1,Math.min(30,start+d)))}
+function renderManual(){const g=group(),p=g.players[manualTurn],par=round.course.holes[viewHole].par,score=g.scores[manualTurn][viewHole],putts=g.putts[manualTurn][viewHole],locked=round.complete;
+const sel=$('manualPlayer');sel.replaceChildren();g.players.forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=n;sel.append(o)});sel.value=manualTurn;sel.disabled=locked;
+$('manualPrompt').textContent='Hole '+(viewHole+1)+' of 18 — '+p;$('manual').value=score??'';$('manual').disabled=locked;$('manualFeedback').textContent='';for(const id of ['minus','plus','enter','resetPutts'])$(id).disabled=locked;$('resetPutts').disabled=locked||putts===null;
+const list=$('quickScores');list.replaceChildren();const vals=par?[-1,0,1,2,3].map(d=>[d===0?'PAR':d>0?'+'+d:String(d),par+d]):[3,4,5,6,7].map(n=>['STROKES',n]);for(const [label,n] of vals){const b=document.createElement('button');b.type='button';b.innerHTML=esc(label)+'<strong>'+n+'</strong>';b.disabled=locked;b.classList.toggle('selected',score===n);b.onclick=()=>quickRecord(n);list.append(b)}const b=document.createElement('button');b.type='button';b.className='putt';b.innerHTML='PUTTS<strong>'+(putts??'—')+'</strong>';b.disabled=locked||putts===30;b.onclick=()=>{stopMic();recordAt(viewHole,manualTurn,(putts??0)+1,'putts')};list.append(b);
+$('prev').disabled=viewHole===0;$('next').disabled=viewHole===17;
+}
+function renderVoice(){const g=group(),container=$('voicePlayers');container.replaceChildren();container.classList.toggle('hidden',active>0);for(const [i,p] of g.players.entries()){if(active>0)break;const slot=document.createElement('div'),button=document.createElement('button'),score=document.createElement('div'),listening=!!(micSession&&micSession.t===i&&micSession.h===viewHole),v=g.scores[i][viewHole];slot.className='voice-slot';button.type='button';button.textContent=p+' 🎤';button.className=listening?'listening':v!==null?'done':'';button.disabled=round.complete;button.setAttribute('aria-label','Record '+p+' by voice');button.onclick=()=>startMic(i);score.className='voice-score';score.innerHTML=listening?'Listening…':v===null?'— Waiting':'<strong>'+v+'</strong> ✓';slot.append(button,score);container.append(slot)}$('pauseStop').classList.toggle('hidden',!micSession)}
+function render(){if(!round)return;const g=group();manualTurn=Math.min(manualTurn,g.players.length-1);viewHole=Math.max(0,Math.min(17,viewHole));const h=round.course.holes[viewHole];$('prompt').textContent='Hole '+(viewHole+1)+' of 18';$('holeMeta').innerHTML='Par '+(h.par??'—')+'<small>Index '+(h.index??'—')+' · '+(h.yards??'—')+' yds</small>';$('scoreTitle').textContent=groupLabel(active)+' — Scorecard';$('otherPlayers').classList.toggle('hidden',!round.groups[0].scores.every(a=>a.every(v=>v!==null)));const last=g.history[g.history.length-1],val=last?(last.kind==='putts'?g.putts:g.scores)[last.t][last.h]:null;$('savedLast').textContent=last&&val!==null?'Last saved: '+g.players[last.t]+' — '+val+' '+(last.kind==='putts'?'putts':'strokes')+' — Hole '+(last.h+1):'';$('undo').disabled=round.complete||!g.history.length;$('saveRound').disabled=round.complete;
+$('groupButtons').replaceChildren();round.groups.forEach((x,i)=>{if(round.groups.length===1)return;const b=document.createElement('button');b.className=i===active?'':'secondary';b.textContent=groupLabel(i)+(x.finished?' ✓':'');b.onclick=()=>{stopMic();active=i;jumpToProgress();render();$('otherPicker').classList.add('hidden');setStatus(groupLabel(i))};$('groupButtons').append(b)});
+renderVoice();renderManual();renderScorecard();renderCompetition();renderDailyLeaderboard();$('transferPanel').classList.add('hidden');
+}
+function renderScorecard(){const g=group();let html='<table><thead><tr><th>Hole</th>'+g.players.map(p=>'<th>'+esc(p)+'</th>').join('')+'</tr></thead><tbody>';const totals=(start,end)=>g.scores.map(a=>a.slice(start,end).every(v=>v!==null)?a.slice(start,end).reduce((s,v)=>s+v,0):'—');for(let h=0;h<18;h++){html+='<tr class="'+(h===viewHole?'current':'')+'"><td>'+ (h+1)+'</td>';g.players.forEach((p,t)=>{const v=g.scores[t][h],pt=g.putts[t][h];html+='<td><button class="score" data-h="'+h+'" data-t="'+t+'" aria-label="Edit '+esc(p)+' hole '+(h+1)+'">'+(v??'–')+'</button>'+(pt===null?'':'<small style="display:block">'+pt+'p</small>')+'</td>'});html+='</tr>';if(h===8||h===17)html+='<tr><th>'+(h===8?'OUT':'IN')+'</th>'+totals(h===8?0:9,h+1).map(v=>'<th>'+v+'</th>').join('')+'</tr>'}html+='<tr><th>Total</th>'+totals(0,18).map(v=>'<th>'+v+'</th>').join('')+'</tr></tbody></table>';$('scorecard').innerHTML=html;$('scorecard').querySelectorAll('.score').forEach(b=>b.onclick=()=>openEdit(Number(b.dataset.h),Number(b.dataset.t)))}
+function point(par,index,hcp,strokes){if(!Number.isInteger(par)||!Number.isInteger(index)||index<1||index>18||!Number.isInteger(hcp)||hcp<0||!Number.isInteger(strokes))return null;const extra=Math.floor(hcp/18)+(index<=hcp%18?1:0);return Math.max(0,Math.min(6,par-strokes+extra+2))}
+function competitors(){return round.groups.flatMap(g=>g.players.map((name,t)=>({name,scores:g.scores[t],hcp:g.hcps[t],putts:g.putts[t]})))}
+function pointsFor(p,h){const data=round.course.holes[h];return point(data.par,data.index,p.hcp,p.scores[h])}
+function winnersFor(ps,holes){if(!holes.length||!ps.length||holes.some(h=>ps.some(p=>pointsFor(p,h)===null)))return null;const totals=ps.map(p=>({name:p.name,total:holes.reduce((v,h)=>v+pointsFor(p,h),0)}));const best=Math.max(...totals.map(p=>p.total));return {names:totals.filter(p=>p.total===best).map(p=>p.name),total:best}}
+function renderCompetition(){const ps=competitors(),h=compHole,course=round.course.holes[h];$('compHole').textContent='Hole '+(h+1)+' / 18';const through=Array.from({length:h+1},(_,i)=>i),common=through.filter(i=>ps.every(p=>pointsFor(p,i)!==null)),allKnown=ps.every(p=>Number.isInteger(p.hcp)),holeDone=ps.every(p=>p.scores[h]!==null),winner=winnersFor(ps,[h]);let body='<div class="winner"><div class="label">Hole winner · Stableford</div>';if(winner)body+='<strong>'+esc(winner.names.join(' & '))+'</strong><p>'+winner.total+' point'+(winner.total===1?'':'s')+(winner.names.length>1?' · Tie':'')+'</p>';else body+='<strong>—</strong><p>'+(!course.par||!course.index||!allKnown?'Enter par, index and HCP':!holeDone?'Waiting for all scores':'Not available')+'</p>';body+='</div>';
+const rows=ps.map(p=>({p,hole:pointsFor(p,h),total:common.length?common.reduce((v,i)=>v+pointsFor(p,i),0):null}));if(common.length)rows.sort((a,b)=>b.total-a.total);body+='<div class="subtle">'+(common.length?'Standings after '+common.length+' shared completed hole'+(common.length===1?'':'s')+' through hole '+(h+1):'Stableford standings pending')+'</div><div class="table-wrap"><table class="leaderboard"><thead><tr><th>Pos.</th><th>Player</th><th>Strokes</th><th>Hole pts</th><th>Total pts</th></tr></thead><tbody>';rows.forEach((r,i)=>{const rank=r.total===null?'—':rows.findIndex(v=>v.total===r.total)+1;body+='<tr><td>'+rank+'</td><td>'+esc(r.p.name)+'</td><td>'+(r.p.scores[h]??'—')+'</td><td>'+(r.hole??'—')+'</td><td>'+(r.total??'—')+'</td></tr>'});body+='</tbody></table></div><div class="nine">';for(const [title,start] of [['Front 9',0],['Back 9',9]]){const w=winnersFor(ps,Array.from({length:9},(_,i)=>i+start));body+='<div><b>'+title+'</b>'+(w?esc(w.names.join(' & '))+' · '+w.total+' pts':'—')+'</div>'}body+='</div>';$('compBody').innerHTML=body;$('compPrev').disabled=h===0;$('compNext').disabled=h===17}
+// Daily Stableford leaderboard, independent of the existing hole competition.
+function dailyStandings(){
+  const ps=competitors();
+  const firstDone=round.groups[0].scores.every(a=>a.every(Number.isInteger));
+  const common=Array.from({length:18},(_,i)=>i).filter(h=>round.groups[0].scores.every(a=>Number.isInteger(a[h])));
+  const sumPoints=(p,holes)=>{const pts=holes.map(h=>pointsFor(p,h));return pts.length&&pts.every(v=>v!==null)?pts.reduce((sum,v)=>sum+v,0):null};
+  const rows=ps.map(p=>{
+    const holes=firstDone?Array.from({length:18},(_,i)=>i).filter(h=>Number.isInteger(p.scores[h])):common;
+    const outHoles=holes.filter(h=>h<9),inHoles=holes.filter(h=>h>=9);
+    const out=sumPoints(p,outHoles),back=sumPoints(p,inHoles);
+    const strokes=holes.length?holes.reduce((sum,h)=>sum+p.scores[h],0):null;
+    const total=sumPoints(p,holes);
+    const rankable=(!firstDone||holes.length===18)&&total!==null;
+    return {name:p.name,out,back,strokes,total,hcp:p.hcp,holes:holes.length,rankable};
+  }).sort((a,b)=>Number(b.rankable)-Number(a.rankable)||(b.total??-1)-(a.total??-1));
+  return {rows,commonCount:common.length,firstDone};
+}
+function renderDailyLeaderboard(){
+  const {rows,commonCount,firstDone}=dailyStandings(),ranked=rows.filter(r=>r.rankable);
+  const pending=rows.length-ranked.length;
+  const date=new Date(round.date).toLocaleDateString('en-GB',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',year:'numeric'});
+  const count=rows.length+' player'+(rows.length===1?'':'s');
+  $('dailyDetails').textContent=date+' · '+count+(firstDone?(pending?' · Provisional':' · 18 holes'):' · '+commonCount+' / 18 shared holes');
+  $('dailyRows').innerHTML=rows.map(r=>{
+    const pos=!r.rankable?'—':ranked.findIndex(v=>v.total===r.total)+1;
+    const name=esc(r.name)+(firstDone&&r.holes<18?' <small>('+r.holes+'/18)</small>':'');
+    return '<tr'+(!pending&&commonCount>0&&pos===1?' class="dailyWinner"':'')+'><td>'+pos+'</td><td>'+name+'</td><td>'+(r.out??'—')+'</td><td>'+(r.back??'—')+'</td><td>'+(r.strokes??'—')+'</td><td>'+(r.total??'—')+'</td></tr>';
+  }).join('');
+  const messages=['Out and In: Stableford points.'];
+  if(!firstDone)messages.push('Live standings include holes completed by all playing partners.');
+  else if(rows.some(r=>r.holes<18))messages.push('Players with fewer than 18 holes are not ranked yet.');
+  if(rows.some(r=>!Number.isInteger(r.hcp)))messages.push('Missing handicap: use Edit round HCP.');
+  if(rows.some(r=>r.holes>0&&Number.isInteger(r.hcp)&&r.total===null))messages.push('Check course par and stroke index.');
+  if(firstDone&&!round.complete)messages.push('Add any remaining players using Enter other players.');
+  $('dailyNote').textContent=messages.join(' ');
+}
+function renderRoundHcp(){const el=$('roundHcp');el.replaceChildren();round.groups.forEach(g=>g.players.forEach((p,t)=>el.append(hcpInput('Round HCP',p,g.hcps[t],v=>{g.hcps[t]=v;persist();syncArchive();renderCompetition();renderDailyLeaderboard()}))))}
+function openEdit(h,t){stopMic();editing={h,t,active};$('editTitle').textContent='Edit '+group().players[t]+' — hole '+(h+1);$('editValue').value=group().scores[t][h]??'';$('editor').classList.remove('hidden');$('editValue').focus()}
+function closeEdit(){editing=null;$('editor').classList.add('hidden')}
+function saveEdit(){if(!editing)return;const v=$('editValue').value.trim(),n=Number(v);if(v===''||!Number.isInteger(n)||n<1||n>30)return alert('Enter 1–30 strokes');const {h,t,active:a}=editing;active=a;viewHole=h;manualTurn=t;round.complete=false;closeEdit();recordAt(h,t,n);persist();syncArchive();render();setStatus('Score corrected and saved locally')}
+function saveRound(){if(!round)return;if(round.groups.some(g=>g.scores.some(a=>a.some(v=>v===null))))return alert('Some holes are missing. Enter all 18 holes for every player before saving.');if(!confirm('Save all players as a completed round?'))return;stopMic();round.complete=true;const i=archive.findIndex(r=>r.id===round.id);if(i>=0)archive[i]=clone(round);else archive.push(clone(round));if(!write(ARCHIVE,archive))return;persist();render();renderArchive();setStatus('Complete scorecard saved on this device.')}
+function renderArchive(){const el=$('archive');el.replaceChildren();if(!archive.length){el.textContent='No saved rounds yet.';return}archive.slice().reverse().forEach(r=>{if(!valid(r))return;const row=document.createElement('div');row.className='group';const title=document.createElement('strong');title.textContent=new Date(r.date).toLocaleString()+' — '+(r.course?.name??'Surin Army Golf Course')+' — '+r.groups.flatMap(g=>g.players).join(', ');row.append(title);const buttons=document.createElement('div');buttons.className='flex';const b=document.createElement('button');b.className='secondary';b.textContent='Open scorecard';b.onclick=()=>{if(round&&!round.complete&&round.id!==r.id&&!confirm('Open saved round? Unsaved current progress may be replaced.'))return;stopMic();round=ensureRound(clone(r));active=0;jumpToProgress();persist();showGame();setStatus('Saved scorecard opened.')};buttons.append(b);const csv=document.createElement('button');csv.className='secondary';csv.textContent='Export CSV';csv.onclick=()=>exportCSV([r]);buttons.append(csv);row.append(buttons);el.append(row)})}
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function exportCSV(rounds){const rows=[['Round ID','Date','Group','Player','Hole','Strokes']];for(const r of rounds)if(valid(r))r.groups.forEach((g,i)=>g.players.forEach((p,t)=>g.scores[t].forEach((v,h)=>rows.push([r.id,r.date,i+1,p,h+1,v??'']))));const csv='\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Golf_Voice_Score_'+new Date().toISOString().slice(0,10)+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+const words={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,for:4,to:2,too:2,ate:8};
+function parseStroke(text){const s=text.toLowerCase().trim().replace(/[.,!?]/g,'');if(/^\d{1,2}$/.test(s)){const n=Number(s);return n>=1&&n<=30?n:null}if(Object.hasOwn(words,s))return words[s];const m=s.match(/^twenty[ -](one|two|three|four|five|six|seven|eight|nine)$/);return m?20+words[m[1]]:null}
+// Keep a single continuous recognition stream per hole when Safari allows it.
+// A result can only be written while an explicitly selected player is armed.
+function stopMic(method = 'abort') {
+  const s = micSession;
+  micSession = null;
+  if (s) {
+    clearTimeout(s.timer);
+    if (s.r) {
+      s.r.onstart = s.r.onaudiostart = s.r.onspeechstart = null;
+      s.r.onresult = s.r.onerror = s.r.onend = null;
+      try { s.r[method](); } catch {}
+    }
+  }
+  if (round) renderVoice();
+  else $('pauseStop').classList.add('hidden');
+}
+function micCurrent(s) {
+  return micSession === s && round && round.id === s.roundId &&
+    active === s.group && viewHole === s.h && !round.complete && !editing;
+}
+function micTimeout(s, callback, ms) {
+  clearTimeout(s.timer);
+  s.timer = setTimeout(() => { if (micCurrent(s)) callback(); }, ms);
+}
+function micFail(s, msg) {
+  if (!micCurrent(s)) return;
+  const candidate = s.candidate, target = s.t;
+  stopMic();
+  if (candidate !== null && target !== null) {
+    manualTurn = target;
+    renderManual();
+    $('manual').value = candidate;
+    setStatus(group().players[target] + ' · Heard ' + candidate + '? Check strokes and tap Save & next.');
+  } else setStatus(msg);
+}
+function armPlayer(s, t) {
+  s.t = t;
+  s.candidate = null;
+  s.retries = 0;
+  manualTurn = t;
+  $('last').textContent = '';
+  renderVoice();
+  renderManual();
+  const name = group().players[t];
+  if (s.ready) {
+    setStatus(name + ' · Say a number.');
+    micTimeout(s, () => micFail(s, name + ' · No number received. Tap to retry.'), 18000);
+  } else {
+    setStatus('Starting microphone — ' + name);
+    micTimeout(s, () => micFail(s, name + ' · Microphone did not start. Tap to retry.'), 8000);
+  }
+}
+function connectMic(s) {
+  if (!micCurrent(s)) return;
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const r = new Speech();
+  s.r = r;
+  s.ready = false;
+  s.seen = new Set();
+  s.unarmed = new Set();
+  const live = () => micCurrent(s) && s.r === r;
+  r.lang = 'en-US';
+  r.continuous = true;
+  r.interimResults = true;
+  r.maxAlternatives = 1;
+  function onReady() {
+    if (!live() || s.ready) return;
+    s.ready = true;
+    if (s.t !== null) {
+      setStatus(group().players[s.t] + ' · Say a number.');
+      micTimeout(s, () => micFail(s, 'No number received. Tap player again.'), 18000);
+    }
+  }
+  r.onstart = onReady;
+  r.onaudiostart = onReady;
+  r.onspeechstart = () => {
+    if (live() && s.t !== null) setStatus(group().players[s.t] + ' · Voice detected…');
+  };
+  r.onresult = e => {
+    if (!live()) return;
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const result = e.results[i];
+      if (s.seen.has(i)) continue;
+      if (s.t === null) s.unarmed.add(i);
+      if (result.isFinal) s.seen.add(i);
+      if (s.t === null || s.unarmed.has(i)) continue;
+      const spoken = result[0].transcript.trim();
+      s.candidate = parseStroke(spoken);
+      $('last').textContent = 'Heard: ' + spoken + (result.isFinal ? '' : ' …');
+      if (!result.isFinal) continue;
+      if (s.candidate === null) {
+        setStatus(group().players[s.t] + ' · Say a number again.');
+        continue;
+      }
+      const target = s.t, n = s.candidate, playerName = group().players[target];
+      // Consume the whole event, so extra or revised results cannot reach another player.
+      for (let j = i + 1; j < e.results.length; j++) {
+        if (e.results[j].isFinal) s.seen.add(j);
+        else s.unarmed.add(j);
+      }
+      s.t = null;
+      s.candidate = null;
+      clearTimeout(s.timer);
+      manualTurn = target;
+      recordAt(s.h, target, n);
+      if (group().scores.every(row => row[s.h] !== null)) {
+        stopMic('stop');
+        setStatus(playerName + ' · ' + n + ' strokes. Hole complete.');
+      } else {
+        renderVoice();
+        setStatus(playerName + ' · ' + n + ' saved. Tap the next player.');
+        micTimeout(s, () => { stopMic(); setStatus('Microphone stopped. Tap a player to continue.'); }, 20000);
+      }
+      return;
+    }
+  };
+  r.onerror = e => {
+    if (!live()) return;
+    if (['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(e.error)) {
+      micFail(s, 'Microphone: ' + e.error + '. Use manual scoring or tap to retry.');
+    }
+    // Other errors normally precede onend; let it reconnect when a player is selected.
+  };
+  r.onend = () => {
+    if (!live()) return;
+    s.r = null;
+    s.ready = false;
+    clearTimeout(s.timer);
+    if (s.t === null) {
+      stopMic();
+      setStatus('Score saved. Tap the next player.');
+      return;
+    }
+    if (s.candidate !== null) {
+      micFail(s, 'No final number received.');
+      return;
+    }
+    if (++s.retries > 2) {
+      micFail(s, 'Microphone stopped without a number. Tap player again.');
+      return;
+    }
+    setStatus('Reconnecting — ' + group().players[s.t]);
+    micTimeout(s, () => connectMic(s), 300);
+  };
+  micTimeout(s, () => micFail(s, 'Microphone did not start. Tap player again.'), 8000);
+  try { r.start(); } catch { micFail(s, 'Could not start microphone. Tap player again.'); }
+}
+function startMic(t) {
+  if (!round || round.complete || active > 0 || editing) return;
+  if (micSession && micCurrent(micSession)) {
+    const s = micSession;
+    if (s.t === t) {
+      stopMic();
+      setStatus('Microphone stopped.');
+      return;
+    }
+    if (s.t !== null) {
+      setStatus(group().players[s.t] + ' · Finish this score or tap Stop microphone.');
+      return;
+    }
+    armPlayer(s, t);
+    return;
+  }
+  stopMic();
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Speech) { setStatus('Microphone unavailable. Use manual scoring.'); return; }
+  const s = {r:null, h:viewHole, t:null, roundId:round.id, group:active, ready:false,
+    timer:null, candidate:null, retries:0};
+  micSession = s;
+  armPlayer(s, t);
+  connectMic(s);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMic()});
+$('courseSelect').onchange=()=>{courseId=$('courseSelect').value;write(COURSE_KEY,courseId);$('courseEditor').classList.add('hidden');renderCourses()};
+$('addCourse').onclick=()=>openCourse(true);$('editCourse').onclick=()=>openCourse(false);$('saveCourse').onclick=saveCourse;$('cancelCourse').onclick=()=>$('courseEditor').classList.add('hidden');
+$('editNames').onclick=()=>{editingNames=!editingNames;renderNames()};$('addNameForm').onsubmit=addName;$('restoreNames').onclick=restoreNames;$('start').onclick=start;
+$('pauseStop').onclick=()=>{stopMic();setStatus('Microphone stopped.')};$('undo').onclick=undo;$('manualForm').onsubmit=submitManual;$('manualPlayer').onchange=()=>{stopMic();manualTurn=Number($('manualPlayer').value);renderManual()};$('minus').onclick=()=>manualStep(-1);$('plus').onclick=()=>manualStep(1);$('resetPutts').onclick=()=>{stopMic();recordAt(viewHole,manualTurn,null,'putts')};$('prev').onclick=()=>setView(viewHole-1);$('next').onclick=()=>setView(viewHole+1);
+$('compPrev').onclick=()=>{compHole=Math.max(0,compHole-1);renderCompetition()};$('compNext').onclick=()=>{compHole=Math.min(17,compHole+1);renderCompetition()};let touch=null;$('competition').addEventListener('touchstart',e=>{if(e.touches.length===1&&!e.target.closest('button,input,select'))touch={x:e.touches[0].clientX,y:e.touches[0].clientY};else touch=null},{passive:true});$('competition').addEventListener('touchend',e=>{if(!touch)return;const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){compHole=Math.max(0,Math.min(17,compHole+(dx<0?1:-1)));renderCompetition()}},{passive:true});
+$('openDailyLeaderboard').onclick=()=>{renderDailyLeaderboard();$('dailyLeaderboard').scrollIntoView({block:'start'});};
+$('backToScoring').onclick=()=>$('scoringPanel').scrollIntoView({block:'start'});
+$('roundHcpBtn').onclick=()=>{renderRoundHcp();$('roundHcpPanel').classList.toggle('hidden')};$('roundHcpDone').onclick=()=>$('roundHcpPanel').classList.add('hidden');
+$('roundCourseBtn').onclick=()=>{makeCourseRows($('roundCourseRows'),round.course.holes);$('roundCoursePanel').classList.toggle('hidden')};$('cancelRoundCourse').onclick=()=>$('roundCoursePanel').classList.add('hidden');$('saveRoundCourse').onclick=()=>{const holes=readCourseRows($('roundCourseRows'));if(!holes)return;round.course.holes=holes;courses=courses.map(c=>c.id===round.course.id?{...c,holes:clone(holes)}:c);write(COURSES,courses);persist();syncArchive();$('roundCoursePanel').classList.add('hidden');render()};
+$('otherPlayers').onclick=showOtherPicker;$('otherAddName').onclick=addOtherName;$('confirmOthers').onclick=confirmOthers;$('cancelOthers').onclick=()=>$('otherPicker').classList.add('hidden');$('otherNewName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addOtherName()}};
+$('saveEdit').onclick=saveEdit;$('cancelEdit').onclick=closeEdit;$('saveRound').onclick=saveRound;$('exportRound').onclick=()=>round&&exportCSV([round]);$('exportAll').onclick=()=>archive.length?exportCSV(archive):alert('No saved rounds');
+$('newRound').onclick=()=>{if(round&&!round.complete&&!confirm('Start new round? Current progress will be replaced unless saved.'))return;stopMic();round=null;localStorage.removeItem(KEY);selected=[];setupHcps.clear();editingNames=false;$('setup').classList.remove('hidden');$('game').classList.add('hidden');for(const id of ['otherPicker','transferPanel','courseEditor','roundHcpPanel','roundCoursePanel'])$(id).classList.add('hidden');renderCourses();renderNames()};
+renderCourses();renderNames();renderArchive();if(round){active=0;jumpToProgress();showGame();setStatus('Current test round restored.')}
+
+function prepareTransfer(holes, automatic=true){
+  if(!round)return;
+  if(round.course.id!=="surin")return alert("Transfer is connected to Surin Army Golf Course only. Use CSV for this course.");
+  stopMic();
+  const groups=holes===9?[round.groups[0]]:round.groups;
+  const players=groups.flatMap(g=>g.players.map((name,i)=>({name,scores:g.scores[i].slice(0,holes)})));
+  const missing=players.filter(p=>p.scores.some(n=>!Number.isInteger(n)||n<1||n>30));
+  if(missing.length)return alert('Missing scores for: '+missing.map(p=>p.name).join(', ')+'. Complete holes 1–'+holes+' before transferring.');
+  const playDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(round.date));
+  const parts=Object.fromEntries(playDate.map(p=>[p.type,p.value]));
+  const payload={players,roundId:round.id,playDate:parts.year+'-'+parts.month+'-'+parts.day};
+  $('transferPayload').value=JSON.stringify(payload);
+  $('transferTitle').textContent='Transfer holes 1–'+holes;
+  $('transferInfo').textContent=players.length+' player(s): '+players.map(p=>p.name).join(', ')+'. Copy scores, then open the Transfer page.';
+  $('copyStatus').textContent='';
+  $('transferPanel').classList.remove('hidden');
+  $('transferPanel').scrollIntoView({block:'nearest'});
+  if(!automatic)return;
+  persist();
+  const form=document.createElement('form');
+  form.method='POST';
+  form.action=$('openTransfer').href.split('?')[0];
+  form.target='_self';
+  const field=document.createElement('input');
+  field.type='hidden';field.name='payload';field.value=JSON.stringify(payload);
+  form.appendChild(field);document.body.appendChild(form);
+  $('copyStatus').textContent='Opening Google Sheets transfer. If it fails, return here and use manual transfer.';
+  form.submit();
+}
+$('transfer9').onclick=()=>prepareTransfer(9);
+$('transfer18').onclick=()=>prepareTransfer(18);
+$('manualTransfer9').onclick=()=>prepareTransfer(9,false);
+$('manualTransfer18').onclick=()=>prepareTransfer(18,false);
+$('copyTransfer').onclick=async()=>{
+  const area=$('transferPayload');area.focus();area.select();area.setSelectionRange(0,area.value.length);
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(area.value);$('copyStatus').textContent='Copied. Open the Transfer page.';return}}catch(e){}
+  try{if(document.execCommand('copy')){$('copyStatus').textContent='Copied. Open the Transfer page.';return}}catch(e){}
+  $('copyStatus').textContent='Scores selected. Use Copy, then open the Transfer page.';
+};
+$('closeTransfer').onclick=()=>$('transferPanel').classList.add('hidden');
+</script></body></html>
